@@ -10,8 +10,8 @@ In the first pipeline, this heterozygosity was found by looking at the number of
 The awk code removes redundant columns.
 
 
-# Allele diversity
-The allele diversity is calculated separatly for the sexes in 5 kbp windows. Then a custom python script is used [matchScaffold2chr_snp.py](https://github.com/Bella2347/snakemake-sex-chr/blob/master/code/matchScaffold2chr_snp.py) to generate the output format, then the ratio between the heterogametic and homogametic sex are calculated with the same R-script as for the genome coverage data. 
+# Allele divergence
+The allele divergence is calculated separatly for the sexes in 5 kbp windows. Then a custom python script is used [matchScaffold2chr_snp.py](https://github.com/Bella2347/snakemake-sex-chr/blob/master/code/matchScaffold2chr_snp.py) to generate the output format, then the ratio between the heterogametic and homogametic sex are calculated with the same R-script as for the genome coverage data. 
 
 `vcftools --vcf {input} --window-pi 5000 {params.keep_indv} --remove-filtered-geno-all --minQ 20 --minDP 3 --stdout > {output}`
 
