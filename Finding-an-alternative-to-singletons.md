@@ -1,0 +1,17 @@
+# Background
+Old sex-linked regions can be found by looking at the genome coverage. The heterogametic sex should have about half the genome coverage on old sex-linked regions, as compared to the homogametic sex. Newer sex-linked regions can be found by a difference in heterozygsity. In the new sex-linked regions, reads from the heterogametic sex still map to the corresponding region in the homogametic sex, but the recombination has stoped in this region in the heterogametic sex, resulting in an accumulation of genetic variants in this sex. These genetic variants will appear as a higher lever of heterozygosity in this region for the heterogametic sex.
+
+# Singletons
+In the first pipeline, this heterozygosity was found by looking at the number of singletons for each sex in different windows. The number of singletons was higher for the heterogametic sex in new sex-linked regions, but this approach only works with two individuals. 
+
+`vcftools --vcf {input} --singletons --remove-filtered-geno-all --minQ 20 --minDP 3 --stdout | awk -v OFS=\"\\t\" \'{{print $1,$2,$2+1,$3,$4,$5}}\' > {output}`
+
+The awk code removes redundant columns.
+
+
+# Allele divergence
+
+
+# Allele frequency
+
+# Proportion of heterozygosity at each site
