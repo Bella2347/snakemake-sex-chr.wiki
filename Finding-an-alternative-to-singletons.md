@@ -6,8 +6,9 @@ In the first pipeline, this heterozygosity was found by looking at the number of
 
 `vcftools --vcf {input} --singletons --remove-filtered-geno-all --minQ 20 --minDP 3 --stdout | awk -v OFS=\"\\t\" \'{{print $1,$2,$2+1,$3,$4,$5}}\' > {output}`
 
-The awk code removes redundant columns.
+The awk code removes redundant columns.  
 
+![2sampAlt2singletons](https://github.com/Bella2347/snakemake-sex-chr/blob/master/figures/compareAlt2Singletons.png)
 
 # Allele divergence
 
