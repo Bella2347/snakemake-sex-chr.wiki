@@ -25,6 +25,8 @@ The allele frequency is also calculated separatly for each sex and is then filte
 
 # Comparing the different methods
 
-![2sampAlt2singletons](https://github.com/Bella2347/snakemake-sex-chr/blob/master/figures/compareAlt2Singletons.png)
-Figure 1. Here the three different approaches are shown using two skylark samples (female: QL-1681-19_S46_L006, male: QL-1681-21_S47_L006). All approaches works well in this case.
+![2sampAlt2singletons](https://github.com/Bella2347/snakemake-sex-chr/blob/master/figures/AlaArv.singletons.hetSites.allFreq.allDiv.circlize.png)
+Figure 1. Here are the four different approaches shown using two skylark samples (female: QL-1681-19_S46_L006, male: QL-1681-21_S47_L006). All approaches works well in this case.
 
+![multipleSamplesAlt2Singletons](https://github.com/Bella2347/snakemake-sex-chr/blob/master/figures/AlaArv.hetSites0508.allFreq.allDiv.circlize.png)
+Figure 2. Three approaches on six skylark samples (SJ-2333-Aarv-043-NL_S13_L001, SJ-2333-Aarv-052-NL_S3_L001, SJ-2333-Aarv-313-NL_S14_L001, SJ-2333-Aarv-249-IT_S21_L002, SJ-2333-Aarv-252-IT_S23_L002, SJ-2333-Aarv-252-IT_S17_L002).
