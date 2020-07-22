@@ -17,33 +17,15 @@ The allele divergence is calculated separatly for the sexes in 5 kbp windows. Th
 
 
 # Allele frequency
-The allele frequency is also calculated separatly for each sex and is then filtered to only keep sites that have an allele frequency between 0.4 and 0.6 (not optimized range) using the python script [filterAllFreq.py](https://github.com/Bella2347/snakemake-sex-chr/blob/master/code/filterAllFreq.py). In [this document](https://github.com/Bella2347/snakemake-sex-chr/blob/master/all_freq.sh) one can see which commands are used to calculate the allele frequency used. The calculations are similar to those used for singletons.
+The allele frequency is also calculated separatly for each sex and is then filtered to only keep sites that have an allele frequency between 0.4 and 0.6 (not optimized range) using the python script [filter_allFreq.py](https://github.com/Bella2347/snakemake-sex-chr/blob/master/code/filter_allFreq.py). In [this document](https://github.com/Bella2347/snakemake-sex-chr/blob/master/alleleFrequency.sh) one can see which commands are used to calculate the allele frequency. To the latest version of the pipeline, the allele frequency is also calculated (commmit: 93de9b3). The calculations are similar to those used for singletons.
 
 
-# Proportion of heterozygosity at each site
-The proportion of heterozygosity is calculated in a similar way to allele frequency and singletons. The proportion of heterozygot individual for each sex is calculated with a python script, [cal_heteroHomoRatio.py](https://github.com/Bella2347/snakemake-sex-chr/blob/master/code/cal_heteroHomoRatio.py), from a VCF-file. In [this document](https://github.com/Bella2347/snakemake-sex-chr/blob/master/cal_ratio.sh) the commands used can be seen. First the VCF-file from the pipeline is filtered. The filering of the VCF-file is also done in the other methods but the results are not saved to a new VCF-file. Regardless of which method is used, I will modify the pipeline to produce a filtered VCF-file.
+# Difference in heterozygosity
+The difference in heterozygosity is calculated in a similar way to allele frequency and singletons. For each site, the proportion of heterozygot individuals for each sex is calculated, and then the difference between the sexes. If there is no difference in heterozygosity, we expect a value around 0. A value below 0 indicates more heterozygosity in the homogametic sex and a value above 0 indicates more heteroxygosity in the heterogametic sex. 
 
-As for singletons and the allele frequency, sites which meet for either of the sexes is saved and the number of sites in a window is then counted. I tested three (but in practis it was only two) different criteria, that at least 0.5 of individuals should be heterozygot, 0.8 och 0.9. When run with only one individual of each sex, you get that either all are heterozygot or none. For three individuals of each sex you can have 0, 0.33, 0.66 or 1 heterozygsity. I plotted therefore both the limit 0.5 and 0.8 for the multiple individual run, but only 0.5 for the other. 
-
+With the script [calculate_prop_heterozygosity.py](https://github.com/Bella2347/snakemake-sex-chr/blob/master/code/calculate_prop_heterozygosity.py) the difference in heterozygosity is calculated from a filtered VCF-file. The other methods also filter the variants before calculations, but no filtered VCF is saved, this have been added to the pipeline. 
 
 # Comparing the different methods
 
-![2sampAlt2singletons](https://github.com/Bella2347/snakemake-sex-chr/blob/master/figures/AlaArv.singletons.hetSites.allFreq.allDiv.circlize.png)
-Figure 1. Here are the four different approaches shown using two skylark samples (female: QL-1681-19_S46_L006, male: QL-1681-21_S47_L006). All approaches works well in this case.
-
-![multipleSamplesAlt2Singletons](https://github.com/Bella2347/snakemake-sex-chr/blob/master/figures/AlaArv.hetSites0508.allFreq.allDiv.circlize.png)
-Figure 2. Three approaches on six skylark samples (SJ-2333-Aarv-043-NL_S13_L001, SJ-2333-Aarv-052-NL_S3_L001, SJ-2333-Aarv-313-NL_S14_L001, SJ-2333-Aarv-249-IT_S21_L002, SJ-2333-Aarv-252-IT_S23_L002, SJ-2333-Aarv-252-IT_S17_L002).
-
-In Figure 2 we can see that the allele divergence misses the signal on chromosome 3. The allele frequency and proportion of heterozygosity (0.5) both look good but for the heterozygosity (0.8) no signal is found. 
-
-
-# Comparing different statistics
-When calculating the allele divergence you get one value per sex for each window, similar to how the genome coverage is given. From this, the ratio and scaled ratio is calculated. For singletons, allele frequency and heterozygosity one gets a list of sites. The number of sites in a window is then calculated and the ratio, scaled ratio, difference and scaled difference is then calculated. I plotted the scaled ratio and scaled difference for the allele frequency and heterozygosity to see which statistic is the best. For Figure 1 and 2, the scaled difference is used.
-
-![allFreqStatistica](https://github.com/Bella2347/snakemake-sex-chr/blob/master/figures/AlaArv.allFreq.circlize.png)
-Figure 3. 
-
-![hetStatistica](https://github.com/Bella2347/snakemake-sex-chr/blob/master/figures/AlaArv.hetSite05.circlize.png)
-Figure 4. 
-
-I also plotted heterozygosity 0.8, but the scaled ratio did not look better. 
+![AlaArvIT](https://github.com/Bella2347/snakemake-sex-chr/blob/master/figures/AlaArvIT.diffHet.allFreq.allDiv.circlize.png)
+Figure 1. Here are the three different approaches shown using six Italian skylark samples. What we can see is that the allele divergence method does not work and the two others work about the same and gives clear results. 
