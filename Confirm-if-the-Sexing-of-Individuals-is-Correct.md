@@ -1,0 +1,3 @@
+A script, [confirm_sexing.R](https://github.com/Bella2347/snakemake-sex-chr/blob/master/code/confirm_sexing.R), is included in the pipeline which plot the genome coverage for each individual for a autosomal (chr 4) and a sex-linked chomosome (chr Z). As of now, this only works for samples with a synteny analysis with zebra finch. 
+
+![gencov](https://github.com/Bella2347/snakemake-sex-chr/blob/master/figures/AlaArvITQL_gencov.indv.nm.02.png)
